@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add New Book</h2>
+<form method="POST" action="/add_book">
+  <label>Title:</label>
+  <input type="text" name="title" required><br>
+  <label>Author:</label>
+  <input type="text" name="author" required><br>
+  <label>Genre:</label>
+  <input type="text" name="genre"><br>
+  <label>Total Copies:</label>
+  <input type="number" name="total_copies" min="1" required><br>
+  <button type="submit">Add Book</button>
+</form>
+{% endblock %}

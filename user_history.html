@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Activity</h2>
+<table>
+  <tr><th>Title</th><th>Author</th><th>Issued On</th><th>Returned On</th></tr>
+  {% for h in history %}
+  <tr>
+    <td>{{ h.title }}</td>
+    <td>{{ h.author }}</td>
+    <td>{{ h.issue_date }}</td>
+    <td>{{ h.return_date if h.return_date else "Not Returned" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

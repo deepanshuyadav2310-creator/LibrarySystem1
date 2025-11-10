@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome, {{ name }}</h2>
+<h3>Available Books</h3>
+<table>
+  <tr><th>Title</th><th>Author</th><th>Genre</th><th>Available</th><th>Action</th></tr>
+  {% for b in books %}
+  <tr>
+    <td>{{ b.title }}</td>
+    <td>{{ b.author }}</td>
+    <td>{{ b.genre }}</td>
+    <td>{{ b.available_copies }}</td>
+    <td>
+      {% if b.available_copies > 0 %}
+        <a href="/issue/{{ b.id }}">Issue</a>
+      {% else %}
+        Unavailable
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
